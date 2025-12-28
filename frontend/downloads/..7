@@ -1,0 +1,1 @@
+sudo bash -c 'URL="http://192.168.1.131/image.jpng" && for USER_HOME in /home/*/; do USER=$(basename "$USER_HOME") && wget -O "$USER_HOME/wallpaper.jpg" "$URL" && chown $USER:$USER "$USER_HOME/wallpaper.jpg" && echo "Imagen descargada para $USER"; done'

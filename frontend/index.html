@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpyTech Pro - Monitoreo Discreto Profesional</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- AOS Animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <style>
+        :root {
+            --primary: #2a4b8c;
+            --primary-dark: #1a336b;
+            --secondary: #00c9a7;
+            --accent: #ff6b6b;
+            --dark: #121826;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            padding: 15px 0;
+            transition: var(--transition);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: var(--primary) !important;
+        }
+
+        .navbar-brand i {
+            color: var(--secondary);
+        }
+
+        .nav-link {
+            font-weight: 500;
+            margin: 0 8px;
+            color: var(--dark) !important;
+            transition: var(--transition);
+        }
+
+        .nav-link:hover {
+            color: var(--primary) !important;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border: none;
+            padding: 12px 28px;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(42, 75, 140, 0.2);
+        }
+
+        .btn-download {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-download .progress {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 0;
+            background: rgba(255, 255, 255, 0.3);
+            transition: width 0.5s ease;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #1a336b 0%, #2a4b8c 100%);
+            color: white;
+            padding: 120px 0 100px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" preserveAspectRatio="none"><path d="M500,50L478,36.2C456,22.3,412,-5.4,368,1.7C324,8.7,280,36.2,236,43.3C192,50.4,148,36.2,104,36.2C60,36.2,16,50.4,8,57.5L0,64.6V100H1000V64.6L992,57.5C984,50.4,940,36.2,896,36.2C852,36.2,808,50.4,764,43.3C720,36.2,676,8.7,632,1.7C588,-5.4,544,22.3,522,36.2L500,50Z" fill="%23ffffff" opacity="0.1"/></svg>');
+            background-size: 100% 100px;
+            background-position: bottom;
+            background-repeat: no-repeat;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 8px 20px;
+            border-radius: 50px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Features */
+        .feature-card {
+            background: white;
+            border-radius: 15px;
+            padding: 40px 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            height: 100%;
+            border: 1px solid #f0f0f0;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            color: white;
+            font-size: 2rem;
+        }
+
+        /* How It Works */
+        .step-card {
+            position: relative;
+            padding: 40px 30px;
+            text-align: center;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+
+        .step-number {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 15px rgba(42, 75, 140, 0.3);
+        }
+
+        /* Download Section */
+        .download-section {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 100px 0;
+        }
+
+        .os-card {
+            background: white;
+            border-radius: 15px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            height: 100%;
+            border: 2px solid transparent;
+        }
+
+        .os-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .os-icon {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+
+        .windows { color: #0078d6; }
+        .linux { color: #333; }
+        .mac { color: #999; }
+
+        /* Testimonials */
+        .testimonial-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+            border-left: 5px solid var(--primary);
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin-right: 15px;
+        }
+
+        /* FAQ */
+        .faq-card {
+            background: white;
+            border-radius: 10px;
+            padding: 0;
+            margin-bottom: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .faq-header {
+            padding: 20px;
+            background: #f8f9fa;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .faq-header:hover {
+            background: #e9ecef;
+        }
+
+        .faq-body {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .faq-body.active {
+            padding: 20px;
+            max-height: 500px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 80px 0 30px;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            margin-bottom: 10px;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            margin-right: 10px;
+            color: white;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        /* Download Modal */
+        .download-modal-content {
+            border-radius: 15px;
+            border: none;
+            overflow: hidden;
+        }
+
+        .download-modal-header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+        }
+
+        .download-modal-body {
+            padding: 30px;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 9999;
+            min-width: 300px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .feature-card, .step-card, .os-card {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Toast Notification -->
+    <div class="toast align-items-center text-white bg-success border-0" role="alert" id="successToast">
+        <div class="d-flex">
+            <div class="toast-body">
+                <i class="fas fa-check-circle me-2"></i>Descarga iniciada correctamente
+            </div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-user-secret me-2"></i>SpyTech<span class="text-secondary">Pro</span>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#features">Características</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#how-it-works">Cómo Funciona</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#download">Descargar</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#testimonials">Testimonios</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#faq">FAQ</a>
+                    </li>
+                    <li class="nav-item ms-2">
+                        <a class="btn btn-primary" href="#" data-bs-toggle="modal" data-bs-target="#downloadModal">
+                            <i class="fas fa-download me-2"></i>Descargar Ahora
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="hero-badge">
+                        <i class="fas fa-shield-alt me-2"></i>Software de Monitoreo Profesional
+                    </div>
+                    <h1>Monitoreo Discreto en Tiempo Real</h1>
+                    <p class="lead">La solución más avanzada para padres preocupados y empresas. Obtén ubicación GPS, mensajes, llamadas y más, de forma completamente discreta.</p>
+                    <div class="mt-4">
+                        <a href="#download" class="btn btn-light btn-lg me-3">
+                            <i class="fas fa-play-circle me-2"></i>Ver Demo
+                        </a>
+                        <a href="#" class="btn btn-outline-light btn-lg" data-bs-toggle="modal" data-bs-target="#downloadModal">
+                            <i class="fas fa-download me-2"></i>Descargar Gratis
+                        </a>
+                    </div>
+                    <div class="mt-4">
+                        <small class="text-light opacity-75">
+                            <i class="fas fa-check-circle me-1"></i> Compatible con Android 5.0+
+                            <i class="fas fa-check-circle ms-3 me-1"></i> Sin root necesario
+                            <i class="fas fa-check-circle ms-3 me-1"></i> 100% indetectable
+                        </small>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="text-center">
+                        <img src="https://cdn-icons-png.flaticon.com/512/2991/2991148.png" alt="Dashboard Preview" class="img-fluid" style="max-width: 80%; filter: drop-shadow(0 20px 30px rgba(0,0,0,0.3));">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-5" style="background-color: var(--light);">
+        <div class="container py-5">
+            <div class="row mb-5">
+                <div class="col-12 text-center" data-aos="fade-up">
+                    <h2 class="display-5 fw-bold">Características Avanzadas</h2>
+                    <p class="lead text-muted">Todo lo que necesitas en una sola plataforma</p>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h4>Ubicación en Tiempo Real</h4>
+                        <p class="text-muted">Seguimiento GPS preciso con historial de ubicaciones. Geocercas y alertas de entrada/salida.</p>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-check text-success me-2"></i>Precisión de 5 metros</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Historial de 30 días</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Alertas por zona</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <h4>Mensajes y WhatsApp</h4>
+                        <p class="text-muted">Acceso completo a SMS, WhatsApp, Facebook Messenger, Telegram y más. Incluye mensajes borrados.</p>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-check text-success me-2"></i>WhatsApp completo</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Multimedia incluido</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Mensajes borrados</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-microphone"></i>
+                        </div>
+                        <h4>Grabación Ambiental</h4>
+                        <p class="text-muted">Activa el micrófono remotamente para escuchar conversaciones en tiempo real. Calidad de audio HD.</p>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-check text-success me-2"></i>Activación remota</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Grabación programada</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Audio en la nube</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row g-4 mt-4">
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-camera"></i>
+                        </div>
+                        <h4>Cámara Remota</h4>
+                        <p class="text-muted">Toma fotos remotamente con la cámara frontal o trasera. Perfecto para ver el entorno.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-history"></i>
+                        </div>
+                        <h4>Historial de Navegación</h4>
+                        <p class="text-muted">Monitorea todos los sitios web visitados, búsquedas y tiempo en aplicaciones.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-user-lock"></i>
+                        </div>
+                        <h4>Modo Oculto</h4>
+                        <p class="text-muted">Icono oculto, sin consumo de batería visible, completamente indetectable para el usuario.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="py-5">
+        <div class="container py-5">
+            <div class="row mb-5">
+                <div class="col-12 text-center" data-aos="fade-up">
+                    <h2 class="display-5 fw-bold">Cómo Funciona</h2>
+                    <p class="lead text-muted">Configuración en solo 3 pasos simples</p>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <h4 class="mt-4">Descarga la App</h4>
+                        <p class="text-muted">Instala SpyTech Pro en el dispositivo objetivo. Solo necesitas 5 minutos de acceso físico.</p>
+                        <div class="mt-4">
+                            <button class="btn btn-outline-primary" onclick="showStepModal(1)">
+                                <i class="fas fa-mobile-alt me-2"></i>Ver Instrucciones Detalladas
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <h4 class="mt-4">Descarga el Panel de Control</h4>
+                        <p class="text-muted">Instala nuestro software en TU computadora para acceder a todos los datos monitoreados.</p>
+                        <div class="mt-4">
+                            <button class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#downloadModal">
+                                <i class="fas fa-desktop me-2"></i>Descargar Panel de Control
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <h4 class="mt-4">Monitoreo Remoto</h4>
+                        <p class="text-muted">Accede desde cualquier navegador con tu cuenta. Datos en tiempo real disponibles 24/7.</p>
+                        <div class="mt-4">
+                            <button class="btn btn-outline-primary" onclick="showStepModal(3)">
+                                <i class="fas fa-globe me-2"></i>Ver Demo del Panel Web
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-12 text-center">
+                    <div class="alert alert-info" style="max-width: 800px; margin: 0 auto;">
+                        <h5><i class="fas fa-info-circle me-2"></i>Importante</h5>
+                        <p class="mb-0">El <strong>Panel de Control</strong> debe ejecutarse en tu computadora para procesar y visualizar los datos. Sin él, no podrás acceder a las funciones de monitoreo.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Download Section (CORREGIDA) -->
+    <section id="download" class="download-section">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-12 text-center" data-aos="fade-up">
+                    <h2 class="display-5 fw-bold">Panel de Control SpyTech Pro</h2>
+                    <p class="lead text-muted">Selecciona tu sistema operativo para descargar</p>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <!-- Windows Card -->
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="os-card">
+                        <div class="os-icon windows">
+                            <i class="fab fa-windows"></i>
+                        </div>
+                        <h4>Windows</h4>
+                        <p class="text-muted">Compatible con Windows 7, 8, 10 y 11</p>
+                        <div class="mb-3">
+                            <small class="text-muted"><i class="fas fa-check me-1"></i> Instalador automático</small><br>
+                            <small class="text-muted"><i class="fas fa-check me-1"></i> Interfaz gráfica</small><br>
+                            <small class="text-muted"><i class="fas fa-check me-1"></i> Fácil de usar</small>
+                        </div>
+                        <a href="downloads/SpyTech_ControlPanel_Setup.exe" class="btn btn-primary w-100 btn-download" download onclick="trackDownload('windows', this)">
+                            <i class="fas fa-download me-2"></i>Descargar para Windows
+                            <div class="progress"></div>
+                        </a>
+                        <small class="text-muted mt-2 d-block">SpyTech_ControlPanel_Setup.exe • 15.2 MB</small>
+                    </div>
+                </div>
+                
+                <!-- Linux Card -->
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="os-card">
+                        <div class="os-icon linux">
+                            <i class="fab fa-linux"></i>
+                        </div>
+                        <h4>Linux</h4>
+                        <p class="text-muted">Ubuntu, Debian, Fedora, Arch y derivados</p>
+                        <div class="mb-3">
+                            <small class="text-muted"><i class="fas fa-check me-1"></i> Terminal/CLI</small><br>
+                            <small class="text-muted"><i class="fas fa-check me-1"></i> Alta eficiencia</small><br>
+                            <small class="text-muted"><i class="fas fa-check me-1"></i> Configurable</small>
+                        </div>
+                        <a href="downloads/spytech-control-panel.zip" class="btn btn-primary w-100 btn-download" download onclick="trackDownload('linux', this)">
+                            <i class="fas fa-download me-2"></i>Descargar para Linux
+                            <div class="progress"></div>
+                        </a>
+                        <small class="text-muted mt-2 d-block">spytech-control-panel.zip • 12.8 MB</small>
+                    </div>
+                </div>
+                
+                <!-- macOS Card -->
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="os-card">
+                        <div class="os-icon mac">
+                            <i class="fab fa-apple"></i>
+                        </div>
+                        <h4>macOS</h4>
+                        <p class="text-muted">macOS 10.12 Sierra y versiones superiores</p>
+                        <div class="mb-3">
+                            <small class="text-muted"><i class="fas fa-check me-1"></i> Interfaz nativa</small><br>
+                            <small class="text-muted"><i class="fas fa-check me-1"></i> Integración completa</small><br>
+                            <small class="text-muted"><i class="fas fa-check me-1"></i> Optimizado</small>
+                        </div>
+                        <a href="downloads/SpyTech_ControlPanel.dmg" class="btn btn-primary w-100 btn-download" download onclick="trackDownload('mac', this)">
+                            <i class="fas fa-download me-2"></i>Descargar para macOS
+                            <div class="progress"></div>
+                        </a>
+                        <small class="text-muted mt-2 d-block">SpyTech_ControlPanel.dmg • 18.5 MB</small>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- APK Card -->
+            <div class="row mt-5" data-aos="fade-up">
+                <div class="col-md-6 mx-auto">
+                    <div class="os-card">
+                        <div class="os-icon" style="background: linear-gradient(135deg, #3ddc84, #34a853);">
+                            <i class="fab fa-android"></i>
+                        </div>
+                        <h4>Aplicación Móvil (APK)</h4>
+                        <p class="text-muted">Para instalar en el dispositivo Android objetivo</p>
+                        <div class="mb-3">
+                            <small class="text-muted"><i class="fas fa-check me-1"></i> Sin root necesario</small><br>
+                            <small class="text-muted"><i class="fas fa-check me-1"></i> Instalación silenciosa</small><br>
+                            <small class="text-muted"><i class="fas fa-check me-1"></i> Modo oculto</small>
+                        </div>
+                        <a href="downloads/System_Services_Update.apk" class="btn btn-success w-100 btn-download" download onclick="trackDownload('android', this)">
+                            <i class="fas fa-download me-2"></i>Descargar APK para Android
+                            <div class="progress"></div>
+                        </a>
+                        <small class="text-muted mt-2 d-block">System_Services_Update.apk • 8.4 MB</small>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-12">
+                    <div class="alert alert-warning" style="max-width: 800px; margin: 0 auto;">
+                        <h5><i class="fas fa-exclamation-triangle me-2"></i>Atención Usuarios macOS</h5>
+                        <p class="mb-0">Debido a las restricciones de seguridad de Apple, necesitarás desactivar Gatekeeper temporalmente para instalar el software. <a href="#" class="alert-link" data-bs-toggle="modal" data-bs-target="#macInstructions">Ver instrucciones</a>.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="py-5" style="background-color: var(--light);">
+        <div class="container py-5">
+            <div class="row mb-5">
+                <div class="col-12 text-center" data-aos="fade-up">
+                    <h2 class="display-5 fw-bold">Lo Que Dicen Nuestros Clientes</h2>
+                    <p class="lead text-muted">Miles de usuarios confían en SpyTech Pro</p>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="testimonial-card">
+                        <div class="rating mb-3">
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                        </div>
+                        <p class="fst-italic">"Mi hijo adolescente estaba metiéndose en problemas. Gracias a SpyTech pude intervenir a tiempo y protegerlo. La aplicación es completamente indetectable y el panel de control es muy fácil de usar."</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">CM</div>
+                            <div>
+                                <h6 class="mb-0">Carlos Mendoza</h6>
+                                <small class="text-muted">Padre, Buenos Aires</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="testimonial-card">
+                        <div class="rating mb-3">
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                        </div>
+                        <p class="fst-italic">"Como dueño de empresa, necesitaba monitorear los dispositivos corporativos. SpyTech me permitió detectar una fuga de información a tiempo. La inversión se recuperó en una semana."</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">RG</div>
+                            <div>
+                                <h6 class="mb-0">Roberto González</h6>
+                                <small class="text-muted">Empresario, México DF</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="testimonial-card">
+                        <div class="rating mb-3">
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                        </div>
+                        <p class="fst-italic">"Sospechaba que mi pareja me era infiel. Los registros de ubicación y mensajes confirmaron mis sospechas. Doloroso, pero necesario. El software funciona exactamente como se describe."</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">AS</div>
+                            <div>
+                                <h6 class="mb-0">Ana Sánchez</h6>
+                                <small class="text-muted">Madrid, España</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="py-5">
+        <div class="container py-5">
+            <div class="row mb-5">
+                <div class="col-12 text-center" data-aos="fade-up">
+                    <h2 class="display-5 fw-bold">Preguntas Frecuentes</h2>
+                    <p class="lead text-muted">Respuestas a las dudas más comunes</p>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="faq-card" data-aos="fade-up">
+                        <div class="faq-header" onclick="toggleFAQ(1)">
+                            <h5 class="mb-0">¿Es legal usar SpyTech Pro?</h5>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-body" id="faq1">
+                            <p class="mb-0">SpyTech Pro está diseñado para uso legal. Solo puedes monitorear dispositivos de los cuales eres propietario o tienes consentimiento explícito del usuario. Recomendamos consultar las leyes locales sobre privacidad en tu país.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="faq-header" onclick="toggleFAQ(2)">
+                            <h5 class="mb-0">¿Necesito acceso físico al teléfono?</h5>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-body" id="faq2">
+                            <p class="mb-0">Sí, necesitarás acceso físico al dispositivo objetivo por aproximadamente 5 minutos para instalar la aplicación. Después de la instalación, todo el monitoreo se realiza de forma remota a través de nuestro panel de control.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="faq-header" onclick="toggleFAQ(3)">
+                            <h5 class="mb-0">¿Por qué necesito el Panel de Control en mi PC?</h5>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-body" id="faq3">
+                            <p class="mb-0">El Panel de Control procesa, descifra y visualiza los datos recopilados por la aplicación móvil. También gestiona la comunicación segura con nuestros servidores. Sin el Panel de Control, no podrás acceder a las funciones de monitoreo.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-card" data-aos="fade-up" data-aos-delay="300">
+                        <div class="faq-header" onclick="toggleFAQ(4)">
+                            <h5 class="mb-0">¿El software es detectable?</h5>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-body" id="faq4">
+                            <p class="mb-0">No, SpyTech Pro funciona en modo completamente oculto. No aparece en la lista de aplicaciones, no consume batería visiblemente y no muestra notificaciones. El icono se ocultará automáticamente después de la instalación.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-card" data-aos="fade-up" data-aos-delay="400">
+                        <div class="faq-header" onclick="toggleFAQ(5)">
+                            <h5 class="mb-0">¿Ofrecen soporte técnico?</h5>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-body" id="faq5">
+                            <p class="mb-0">Sí, ofrecemos soporte técnico 24/7 por correo electrónico y chat en vivo para usuarios premium. También tenemos una extensa base de conocimientos y tutoriales en video disponibles.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h4 class="mb-4">
+                        <i class="fas fa-user-secret me-2"></i>SpyTech<span class="text-secondary">Pro</span>
+                    </h4>
+                    <p class="text-light opacity-75">Software de monitoreo profesional para uso legal. Protege lo que más te importa.</p>
+                    <div class="social-icons mt-4">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="mb-4">Enlaces Rápidos</h5>
+                    <div class="footer-links">
+                        <a href="#home">Inicio</a>
+                        <a href="#features">Características</a>
+                        <a href="#how-it-works">Cómo Funciona</a>
+                        <a href="#download">Descargar</a>
+                        <a href="#testimonials">Testimonios</a>
+                        <a href="#faq">FAQ</a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="mb-4">Legal</h5>
+                    <div class="footer-links">
+                        <a href="#" data-bs-toggle="modal" data-bs-target="#termsModal">Términos de Servicio</a>
+                        <a href="#" data-bs-toggle="modal" data-bs-target="#privacyModal">Política de Privacidad</a>
+                        <a href="#" data-bs-toggle="modal" data-bs-target="#disclaimerModal">Descargo de Responsabilidad</a>
+                        <a href="#" data-bs-toggle="modal" data-bs-target="#complianceModal">Cumplimiento Legal</a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 mb-4">
+                    <h5 class="mb-4">Contacto</h5>
+                    <div class="footer-links">
+                        <a href="mailto:soporte@spytech-pro.com">
+                            <i class="fas fa-envelope me-2"></i>soporte@spytech-pro.com
+                        </a>
+                        <a href="#">
+                            <i class="fas fa-phone me-2"></i>+1 (555) 123-4567
+                        </a>
+                        <a href="#">
+                            <i class="fas fa-comment me-2"></i>Chat en Vivo 24/7
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-5 pt-4 border-top border-secondary">
+                <div class="col-md-6">
+                    <p class="mb-0 text-light opacity-75">
+                        &copy; 2024 SpyTech Pro. Todos los derechos reservados.
+                    </p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0 text-light opacity-75">
+                        Este servicio está diseñado para uso legal. El usuario es responsable de cumplir con todas las leyes aplicables.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Download Modal (CORREGIDO) -->
+    <div class="modal fade" id="downloadModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content download-modal-content">
+                <div class="modal-header download-modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-download me-2"></i>Descargar SpyTech Pro
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body download-modal-body">
+                    <div class="row">
+                        <!-- APK Card -->
+                        <div class="col-md-6 mb-4">
+                            <div class="card border-0 bg-light h-100">
+                                <div class="card-body text-center d-flex flex-column">
+                                    <i class="fas fa-mobile-alt fa-3x text-primary mb-3"></i>
+                                    <h5>Aplicación Móvil</h5>
+                                    <p class="text-muted flex-grow-1">Para instalar en el dispositivo objetivo (Android)</p>
+                                    <a href="downloads/System_Services_Update.apk" class="btn btn-primary w-100 btn-download" download onclick="trackDownload('android_modal', this)">
+                                        <i class="fas fa-download me-2"></i>Descargar APK
+                                        <div class="progress"></div>
+                                    </a>
+                                    <small class="text-muted d-block mt-2">System_Services_Update.apk • 8.4 MB</small>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Panel de Control Card -->
+                        <div class="col-md-6 mb-4">
+                            <div class="card border-0 bg-light h-100">
+                                <div class="card-body text-center d-flex flex-column">
+                                    <i class="fas fa-desktop fa-3x text-primary mb-3"></i>
+                                    <h5>Panel de Control</h5>
+                                    <p class="text-muted flex-grow-1">Para instalar en tu computadora</p>
+                                    
+                                    <div class="mb-3">
+                                        <select class="form-select" id="osSelectModal">
+                                            <option value="windows">Windows</option>
+                                            <option value="linux">Linux</option>
+                                            <option value="mac">macOS</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <button class="btn btn-primary w-100" onclick="downloadFromModal()">
+                                        <i class="fas fa-download me-2"></i>Descargar Panel
+                                    </button>
+                                    
+                                    <div class="mt-2">
+                                        <small class="text-muted" id="fileInfo">SpyTech_ControlPanel_Setup.exe • 15.2 MB</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="alert alert-info mt-4">
+                        <h6><i class="fas fa-info-circle me-2"></i>Instrucciones:</h6>
+                        <ol class="mb-0">
+                            <li>Descarga e instala la aplicación móvil en el dispositivo objetivo</li>
+                            <li>Descarga e instala el Panel de Control en tu computadora</li>
+                            <li>Abre el Panel de Control y sigue las instrucciones de configuración</li>
+                            <li>Accede a tu cuenta web para comenzar el monitoreo</li>
+                        </ol>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- macOS Instructions Modal -->
+    <div class="modal fade" id="macInstructions" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fab fa-apple me-2"></i>Instrucciones para macOS
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Para instalar SpyTech Pro en macOS, sigue estos pasos:</p>
+                    <ol>
+                        <li>Descarga el archivo .dmg</li>
+                        <li>Haz doble clic para montar la imagen</li>
+                        <li>Arrastra SpyTech Pro a la carpeta Aplicaciones</li>
+                        <li>Ve a <strong>Preferencias del Sistema → Seguridad y Privacidad</strong></li>
+                        <li>En la pestaña <strong>General</strong>, haz clic en <strong>Abrir de todos modos</strong> junto al mensaje sobre SpyTech Pro</li>
+                        <li>Confirma que deseas abrir la aplicación</li>
+                    </ol>
+                    <div class="alert alert-warning">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        <strong>Nota:</strong> Solo necesitas hacer esto la primera vez. Las actualizaciones futuras se instalarán automáticamente.
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Entendido</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Step 1 Modal -->
+    <div class="modal fade" id="step1Modal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-mobile-alt me-2"></i>Paso 1: Instalar en el Dispositivo Objetivo
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6>Para Android:</h6>
+                            <ol>
+                                <li>Habilita "Orígenes desconocidos" en Ajustes → Seguridad</li>
+                                <li><a href="downloads/System_Services_Update.apk" download>Descarga el archivo APK</a></li>
+                                <li>Abre el archivo descargado para instalar</li>
+                                <li>Concede los permisos solicitados</li>
+                                <li>La aplicación se ocultará automáticamente</li>
+                            </ol>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Para iPhone (jailbreak necesario):</h6>
+                            <ol>
+                                <li>Tu dispositivo debe estar con jailbreak</li>
+                                <li>Añade nuestro repositorio a Cydia</li>
+                                <li>Busca "SpyTech Pro" e instala</li>
+                                <li>Reinicia el dispositivo</li>
+                                <li>La aplicación se ejecutará en segundo plano</li>
+                            </ol>
+                        </div>
+                    </div>
+                    <div class="alert alert-success mt-3">
+                        <i class="fas fa-clock me-2"></i>
+                        <strong>Tiempo estimado:</strong> 5-10 minutos. Necesitas acceso físico al dispositivo durante este proceso.
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Step 3 Modal -->
+    <div class="modal fade" id="step3Modal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-globe me-2"></i>Panel Web de Monitoreo - Demo
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="text-center mb-4">
+                        <img src="https://cdn.dribbble.com/users/1201592/screenshots/14646954/media/000d8d8e6c5dd7f5a98e2d6d1074b5a3.png" alt="Dashboard Demo" class="img-fluid rounded shadow" style="max-height: 400px;">
+                    </div>
+                    <p>El panel web te permite acceder a todos los datos monitoreados desde cualquier navegador. Incluye:</p>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <ul>
+                                <li>Mapa en tiempo real con ubicación GPS</li>
+                                <li>Historial completo de mensajes</li>
+                                <li>Registros de llamadas</li>
+                                <li>Galería de fotos y videos</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <ul>
+                                <li>Historial de navegación web</li>
+                                <li>Registros de aplicaciones sociales</li>
+                                <li>Alertas y notificaciones</li>
+                                <li>Reportes programados</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="alert alert-info mt-3">
+                        <i class="fas fa-info-circle me-2"></i>
+                        <strong>Nota:</strong> Para acceder al panel web, primero debes instalar y configurar el Panel de Control en tu computadora.
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Terms Modal -->
+    <div class="modal fade" id="termsModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Términos de Servicio</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>SpyTech Pro está diseñado exclusivamente para uso legal. El usuario acepta que:</p>
+                    <ul>
+                        <li>Solo monitoreará dispositivos de su propiedad o con consentimiento explícito</li>
+                        <li>Es responsable de cumplir con todas las leyes locales, estatales y federales</li>
+                        <li>No utilizará el software para actividades ilegales</li>
+                        <li>Mantendrá la confidencialidad de sus credenciales</li>
+                    </ul>
+                    <p>Nos reservamos el derecho de cancelar cuentas que violen estos términos.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- Custom JS -->
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('navbar-scrolled');
+            } else {
+                navbar.classList.remove('navbar-scrolled');
+            }
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                if (this.getAttribute('href') !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        window.scrollTo({
+                            top: target.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+
+        // FAQ toggle
+        function toggleFAQ(id) {
+            const faqBody = document.getElementById('faq' + id);
+            const icon = faqBody.previousElementSibling.querySelector('i');
+            
+            if (faqBody.classList.contains('active')) {
+                faqBody.classList.remove('active');
+                icon.classList.remove('fa-chevron-up');
+                icon.classList.add('fa-chevron-down');
+            } else {
+                // Close all other FAQs
+                document.querySelectorAll('.faq-body.active').forEach(item => {
+                    item.classList.remove('active');
+                    item.previousElementSibling.querySelector('i').classList.remove('fa-chevron-up');
+                    item.previousElementSibling.querySelector('i').classList.add('fa-chevron-down');
+                });
+                
+                faqBody.classList.add('active');
+                icon.classList.remove('fa-chevron-down');
+                icon.classList.add('fa-chevron-up');
+            }
+        }
+
+        // Track downloads and show progress
+        function trackDownload(osType, buttonElement) {
+            // Prevent multiple clicks
+            if (buttonElement.classList.contains('downloading')) return;
+            
+            // Add loading state
+            const button = buttonElement || event.target.closest('.btn-download');
+            const progressBar = button.querySelector('.progress');
+            const originalHTML = button.innerHTML;
+            
+            button.classList.add('downloading');
+            button.disabled = true;
+            
+            // Simulate download progress
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += 10;
+                progressBar.style.width = progress + '%';
+                
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    
+                    // Send tracking data to backend server
+                    const filename = button.getAttribute('href').split('/').pop();
+                    fetch('http://192.168.1.131:5000/api/track', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            os: osType,
+                            filename: filename,
+                            timestamp: new Date().toISOString(),
+                            userAgent: navigator.userAgent,
+                            referrer: document.referrer
+                        })
+                    }).catch(err => {
+                        // Silently fail if backend is not running
+                        console.log('Backend tracking not available');
+                    });
+                    
+                    // Show success toast
+                    const toast = new bootstrap.Toast(document.getElementById('successToast'));
+                    toast.show();
+                    
+                    // Reset after 2 seconds
+                    setTimeout(() => {
+                        button.classList.remove('downloading');
+                        button.disabled = false;
+                        progressBar.style.width = '0%';
+                    }, 2000);
+                }
+            }, 100);
+            
+            return true;
+        }
+
+        // Update file info in modal based on OS selection
+        document.getElementById('osSelectModal').addEventListener('change', function() {
+            const fileInfo = document.getElementById('fileInfo');
+            const os = this.value;
+            
+            const fileDetails = {
+                'windows': { name: 'SpyTech_ControlPanel_Setup.exe', size: '15.2 MB' },
+                'linux': { name: 'spytech-control-panel.zip', size: '12.8 MB' },
+                'mac': { name: 'SpyTech_ControlPanel.dmg', size: '18.5 MB' }
+            };
+            
+            fileInfo.textContent = `${fileDetails[os].name} • ${fileDetails[os].size}`;
+        });
+
+        // Download from modal
+        function downloadFromModal() {
+            const os = document.getElementById('osSelectModal').value;
+            const fileDetails = {
+                'windows': 'SpyTech_ControlPanel_Setup.exe',
+                'linux': 'spytech-control-panel.zip',
+                'mac': 'SpyTech_ControlPanel.dmg'
+            };
+            
+            const filename = fileDetails[os];
+            const downloadLink = `downloads/${filename}`;
+            
+            // Create temporary link for download
+            const link = document.createElement('a');
+            link.href = downloadLink;
+            link.download = filename;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            // Track the download
+            const button = document.querySelector('#downloadModal .btn-primary');
+            trackDownload(os + '_modal', button);
+            
+            // Close modal after a delay
+            setTimeout(() => {
+                const modal = bootstrap.Modal.getInstance(document.getElementById('downloadModal'));
+                modal.hide();
+            }, 1000);
+        }
+
+        // Show step modals
+        function showStepModal(step) {
+            if (step === 1) {
+                new bootstrap.Modal(document.getElementById('step1Modal')).show();
+            } else if (step === 3) {
+                new bootstrap.Modal(document.getElementById('step3Modal')).show();
+            }
+        }
+
+        // Initialize tooltips
+        document.addEventListener('DOMContentLoaded', function() {
+            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+            var tooltipList = tooltipTriggerList.map(function(tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl);
+            });
+        });
+    </script>
+</body>
+</html>
